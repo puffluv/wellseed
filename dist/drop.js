@@ -251,19 +251,26 @@
     const metrics = ctx.measureText('웰');
     const ascent = metrics.fontBoundingBoxAscent;
     const descent = metrics.fontBoundingBoxDescent;
+    // Layout boxes without the entrance animation, so the painted glyphs match the final position.
+    const wm = wordmark.getBoundingClientRect();
+    const glyphBox = span => ({
+      left: wm.left - box.left + span.offsetLeft,
+      top: wm.top - box.top + span.offsetTop,
+      width: span.offsetWidth,
+      height: span.offsetHeight
+    });
     const glyphs = [...wordmark.querySelectorAll('span')];
     glyphs.forEach(span => {
-      const r = span.getBoundingClientRect();
-      const top = (r.top - box.top) * dpr;
-      const baseline = top + (r.height * dpr - (ascent + descent)) / 2 + ascent;
-      ctx.fillText(span.textContent, (r.left - box.left) * dpr, baseline);
+      const r = glyphBox(span);
+      const baseline = r.top * dpr + (r.height * dpr - (ascent + descent)) / 2 + ascent;
+      ctx.fillText(span.textContent, r.left * dpr, baseline);
     });
 
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, compose);
 
-    const mid = glyphs[1].getBoundingClientRect();
-    rest = {x: mid.left - box.left + mid.width * .42, y: mid.top - box.top + mid.height * .55};
+    const mid = glyphBox(glyphs[1]);
+    rest = {x: mid.left + mid.width * .42, y: mid.top + mid.height * .55};
     baseR = Math.max(44, Math.min(112, Math.min(width, height) * .1));
     maxR = baseR * 1.55;
 
