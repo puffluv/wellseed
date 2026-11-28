@@ -72,5 +72,10 @@ Pages раздаёт ветку gh-pages, в ней лежит содержим�
   git subtree push --prefix dist origin gh-pages
 Через минуту-две новая версия появится по ссылке.
 
+Папка принадлежит другому пользователю Windows, поэтому перед первым
+git push в ней один раз выполните:
+  git config --global --add safe.directory F:/Downloads/WELLSEED/wellseed-site
+  gh auth setup-git
+
 Старая привязка к другому хостингу сохранена в .openai/hosting.json.
 Предыдущие версии: ../wellseed-v1.zip и ../wellseed-v2.zip.
