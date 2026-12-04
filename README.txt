@@ -1,69 +1,112 @@
-﻿WELLSEED — версия 3.1
+﻿WELLSEED — версия 4
 
-Запуск: откройте «Открыть сайт.cmd» или dist/index.html.
-Сайт работает без установки зависимостей. Изображения, шрифты и скрипты локальные.
-Капля на первом экране работает и через file://, и через сервер:
-python -m http.server 5178 --bind 127.0.0.1 --directory dist
-После этого откройте http://127.0.0.1:5178/
-
-Что изменилось по сравнению с версией 2:
-— тексты переписаны и проверены слопотроном: без рубленых слоганов,
-  с цифрами с упаковки (дозировка, граммовка, количество в коробке);
-— обращение на «вы»;
-— первый экран: вертикальный логотип 웰씨드 и WebGL-капля, которая
-  ползёт по листу, преломляет фото и логотип и тянется за курсором;
-  она падает на лист при загрузке, сливается с мелкими каплями
-  как жидкость, оставляет мокрый след, а клик пускает рябь;
-— в блоках средств стик и таблетки собираются при прокрутке;
-— раздел «Одна коробка — один месяц»: таблетница на 30 дней,
-  заполняется по дням при прокрутке;
-— у каждого средства: доза, нарисованная в SVG (стик или две таблетки),
-  фото настоящей коробки и перевод надписей с корейской упаковки;
-— убраны моноширинные подписи капсом, нумерация 01/02/03,
-  вращающийся круглый бейдж, бегущая строка и модальное окно;
-— шрифты: Literata (заголовки), Onest (текст), Gothic A1 (корейский).
-
-Файлы:
-  dist/index.html — страница и содержание
-  dist/style.css — оформление и адаптивность
-  dist/app.js — меню, шапка, пауза анимации, календарь, наклон доз
-  dist/drop.js — WebGL-капля на первом экране
-  dist/hero-texture.js — копия фото для режима file:// (грузится только там)
-  dist/fonts.css — локальные шрифты
-  preview/ — скриншоты и материалы проверки; в ZIP не включены
-
-Проверено в Chrome (Playwright):
-— ширины 320, 360, 390, 768, 820, 1024, 1280, 1440, 1920 px без
-  горизонтальной прокрутки;
-— file:// и http://, капля и логотип в WebGL совпадают с HTML-версией;
-— мобильное меню, закрытие по Escape, фокус с клавиатуры;
-— кнопка паузы и системное «уменьшение движения»: капля замирает,
-  календарь показывается сразу;
-— нет ошибок JavaScript.
-
-Содержание:
-https://shop.cordialcare.kz/product.php?id=42
-https://shop.cordialcare.kz/product.php?id=43
-https://shop.cordialcare.kz/product.php?id=44
-Цены из каталога Cordial Care, проверены 28 ноября 2026 года.
-«100 млрд бактерий, 17 штаммов» — из материалов Cordial Care, на сайте
-подписано как их данные. Дозировка и граммовка — с корейских упаковок.
-Наличие, стоимость, оплата и получение заказа согласовываются в Instagram.
-Приём платежей и оформление заказа внутри сайта не реализованы.
-
-Фотографии упаковок:
-https://item.gmarket.co.kr/Item?goodsCode=3389649362
-https://livrova.kr/product/detail.html?product_no=155
-https://kaspi.kz/shop/p/cordial-vitamin-wellseed-milk-thistle-b-60-kapsul-103479228/
-Фотографии растений:
-Klara Kulikova — https://unsplash.com/photos/9e2pIL5Ea20
-Nastia Petruk — https://unsplash.com/photos/drGEGEdQokg
-Шрифты Literata, Onest и Gothic A1: Google Fonts, SIL Open Font License.
-Лицензии лежат рядом с файлами шрифтов в dist/assets.
-
-Публикация (GitHub Pages):
-Репозиторий: https://github.com/puffluv/wellseed
 Сайт: https://puffluv.github.io/wellseed/
+Запуск на компьютере: «Открыть сайт.cmd» или dist/index.html.
+Плавные переходы между страницами работают только через сервер
+(на GitHub Pages или локально):
+python -m http.server 5178 --bind 127.0.0.1 --directory dist
+и откройте http://127.0.0.1:5178/
+
+КАК УСТРОЕН САЙТ
+
+Человек выбирает систему организма, попадает на её страницу, видит продукты
+для неё, открывает продукт, смотрит видео Айгуль и пишет ей в WhatsApp.
+Цен и ссылок на Instagram и магазин Cordial Care на сайте нет.
+
+Страницы (у каждой свой адрес, на каждую можно вести рекламу):
+  index.html                       главная: 12 систем, продукты, как заказать
+  system-digestion.html            Пищеварительная система
+  system-liver.html                Печень и желчный пузырь
+  system-immunity.html             Иммунная система
+  system-nervous.html              Нервная система
+  system-heart.html                Сердечно-сосудистая система
+  system-blood.html                Кровь и кроветворение
+  system-musculoskeletal.html      Опорно-двигательная система
+  system-endocrine.html            Эндокринная система
+  system-respiratory.html          Дыхательная система
+  system-urinary.html              Мочевыделительная система
+  system-reproductive.html         Репродуктивная система
+  system-skin.html                 Кожа, волосы, ногти
+  product-probiotic.html           WELLSEED Пробиотик
+  product-multivitamin.html        WELLSEED Мультивитамин
+  product-milk-thistle.html        WELLSEED Расторопша
+  product-calcium.html             Кальций Cordial Care VILORA
+На GitHub Pages адрес можно писать без .html:
+https://puffluv.github.io/wellseed/system-digestion
+
+Какие продукты к каким системам относятся (по составу, данные Cordial Care):
+  Пробиотик      пищеварительная, иммунная
+  Мультивитамин  иммунная, нервная, кровь, опорно-двигательная,
+                 эндокринная, кожа/волосы/ногти
+  Расторопша     печень, нервная
+  Кальций VILORA опорно-двигательная
+Для сердечно-сосудистой, дыхательной, мочевыделительной и репродуктивной
+систем продуктов пока нет: там написано «Продукт подбирается» и кнопка
+«Спросить Айгуль в WhatsApp».
+
+НАСТРОЙКИ: dist/config.js
+Правьте только этот файл, пересобирать ничего не нужно.
+  whatsapp     номер Айгуль, сейчас 77015301559
+  metaPixelId  ID пикселя Meta из Events Manager. Пока пусто, пиксель выключен.
+  videos       ссылка на видео для каждого продукта:
+               рилс или пост из Instagram, например
+               'https://www.instagram.com/reel/ABC123xyz/',
+               или файл mp4, положенный в dist/assets/video/.
+               Пока ссылки нет, на странице продукта заглушка
+               «Видео скоро появится здесь».
+
+ТАРГЕТ (Meta Pixel: Instagram и Facebook)
+События, которые отправляет сайт:
+  PageView      каждая страница
+  ViewContent   страница продукта: content_ids = probiotic / multivitamin /
+                milk-thistle / calcium, content_category = системы продукта;
+                страница системы: content_type = product_group,
+                content_ids = digestion / liver / immunity и т. д.
+  Contact       нажатие любой кнопки WhatsApp; placement показывает,
+                какой именно (header, hero, product-top, product-band и т. д.)
+  VideoPlay, VideoHalf, VideoComplete  только для видео в mp4.
+                Видео из Instagram показываются через встраивание Instagram,
+                их просмотры сайт отследить не может; есть только VideoOpen
+                (нажатие на видео).
+Для оптимизации рекламы на заявки выбирайте событие Contact.
+Аудитории для ретаргета: посетители страниц систем и продуктов по URL
+или по ViewContent с нужным content_ids.
+
+Важно: Meta может отнести сайт про здоровье к ограниченной категории.
+Тогда часть параметров событий и URL обрезается, а аудитории по URL
+могут не собираться. Это решает Meta, сайт на это повлиять не может.
+В тексте объявлений нельзя обращаться к болезням человека
+(«У вас проблемы с желудком?»): это нарушает правила рекламы Meta.
+
+СБОРКА СТРАНИЦ
+Тексты, системы и продукты лежат в tools/build.py. После правки:
+  python tools/build.py
+Скрипт перезапишет все .html в dist. Если появятся новые корейские
+слова, шрифт dist/assets/gothic-*.woff2 надо пересобрать (список знаков
+пишется в tools/hangul.txt).
+
+Файлы в dist:
+  config.js     настройки: WhatsApp, пиксель, видео
+  track.js      пиксель, кнопки WhatsApp, вставка видео
+  app.js        шапка, меню, пауза анимации, наклон и движение доз
+  drop.js       WebGL-капля на главной
+  hero-texture.js  копия фото для режима file://
+  style.css, fonts.css, assets/
+
+Проверено в Chrome (Playwright): все 17 страниц на ширинах 320, 390, 768
+и 1440 px без горизонтальной прокрутки и без ошибок JavaScript; события
+пикселя, ссылки WhatsApp и вставка видео проверены с тестовыми данными.
+
+ИСТОЧНИКИ
+Состав и описания: каталог Cordial Care (shop.cordialcare.kz, товары
+42, 43, 44 и 14). Картинка коробки кальция взята из рекламных материалов
+Cordial Care, лучше заменить её настоящим фото (dist/assets/box-calcium.jpg).
+Фото коробок WELLSEED: gmarket.co.kr, livrova.kr, kaspi.kz.
+Фото листьев: Klara Kulikova и Nastia Petruk, Unsplash.
+Шрифты Literata, Onest и Gothic A1: Google Fonts, SIL Open Font License.
+
+ПУБЛИКАЦИЯ (GitHub Pages)
+Репозиторий: https://github.com/puffluv/wellseed
 Pages раздаёт ветку gh-pages, в ней лежит содержимое папки dist.
 Как выложить изменения:
   git add -A
@@ -77,5 +120,5 @@ git push в ней один раз выполните:
   git config --global --add safe.directory F:/Downloads/WELLSEED/wellseed-site
   gh auth setup-git
 
-Старая привязка к другому хостингу сохранена в .openai/hosting.json.
-Предыдущие версии: ../wellseed-v1.zip и ../wellseed-v2.zip.
+Предыдущие версии: ../wellseed-v1.zip и ../wellseed-v2.zip,
+версия 3.1 есть в истории git.

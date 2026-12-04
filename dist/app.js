@@ -46,7 +46,7 @@
   let ticking = false;
   function updateBar() {
     ticking = false;
-    const pastHero = window.scrollY > hero.offsetHeight - bar.offsetHeight - 1;
+    const pastHero = !hero || window.scrollY > hero.offsetHeight - bar.offsetHeight - 1;
     bar.classList.toggle('is-solid', pastHero || !menu.hidden);
     const vh = window.innerHeight;
     stages.forEach(stage => {
@@ -84,8 +84,8 @@
     if (event.matches) setMenu(false);
   });
 
-  // Calendar fills day by day when it comes into view.
-  const calendar = document.querySelector('.calendar');
+  // Day strips fill day by day when they come into view.
+  const calendars = document.querySelectorAll('.calendar');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -94,10 +94,15 @@
         io.unobserve(entry.target);
       });
     }, {threshold: .35});
-    io.observe(calendar);
+    calendars.forEach(c => io.observe(c));
   } else {
-    calendar.classList.add('is-in');
+    calendars.forEach(c => c.classList.add('is-in'));
   }
+
+  // Page-to-page transitions follow the motion setting.
+  const skipTransition = event => { if (!motion && event.viewTransition) event.viewTransition.skipTransition(); };
+  window.addEventListener('pageswap', skipTransition);
+  window.addEventListener('pagereveal', skipTransition);
 
   // The dose turns slightly toward the pointer.
   document.querySelectorAll('.product-stage').forEach(stage => {
